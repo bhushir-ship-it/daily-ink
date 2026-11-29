@@ -1,0 +1,18 @@
+# Daily Ink in Docker (Synology Container Manager > Project, Unraid, any Docker host).
+#
+# This folder must contain config.yaml and .env (copies of the .example files).
+# output/ and state/ are created next to them.
+
+services:
+  daily-ink:
+    build: .
+    image: daily-ink:latest
+    container_name: daily-ink
+    restart: unless-stopped
+    # Publishes every day at `schedule:` in config.yaml (in its `timezone:`).
+    # Add "--run-now" to the list to also publish once when the container starts.
+    command: ["schedule", "--config", "/data/config.yaml"]
+    environment:
+      - TZ=UTC            # set to your time zone, e.g. Asia/Dubai (affects log times only)
+    volumes:
+      - ./:/data

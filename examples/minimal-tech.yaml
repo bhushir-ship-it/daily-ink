@@ -1,0 +1,37 @@
+# Example profile: a short tech paper. Three sources, no images, no markets,
+# 15 minutes. Good for checking a new setup end to end.
+title: The Morning Build
+tagline: Three sources, fifteen minutes
+timezone: Europe/London
+schedule: "07:00"
+images: false
+
+budget:
+  total_minutes: 15
+  max_minutes: 20
+  long_read_max_minutes: 8
+  briefs: 6
+
+section_order: [Tech & AI, Ideas & Long Reads]
+interests:
+  Tech & AI: [AI, LLM, OpenAI, Anthropic, Nvidia, chips, open source, security]
+
+feeds:
+  - url: https://feeds.arstechnica.com/arstechnica/index
+    name: Ars Technica
+    section: Tech & AI
+    max_articles: 6
+  - url: https://simonwillison.net/atom/everything/
+    name: Simon Willison
+    section: Tech & AI
+    max_articles: 4
+    brief_only: true
+  - url: https://www.quantamagazine.org/feed/
+    name: Quanta Magazine
+    section: Ideas & Long Reads
+    max_articles: 2
+    longform: true
+    lookback_hours: 168
+
+email:
+  enabled: true

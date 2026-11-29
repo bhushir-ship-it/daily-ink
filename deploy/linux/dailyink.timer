@@ -1,0 +1,11 @@
+[Unit]
+Description=Daily Ink every morning
+
+[Timer]
+# Time and time zone; match `schedule` and `timezone` in config.yaml.
+OnCalendar=*-*-* 06:30:00 UTC
+# If the machine was off or asleep at that time, run as soon as it's back.
+Persistent=true
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,708 @@
+# Daily Ink source catalogue.
+#
+# Feeds an agent can offer a new user, tagged by topic. Every entry was run
+# through the real pipeline (`dailyink check-feeds`) on 2026-11-28 from a cloud
+# server. Feeds change: run `dailyink check-feeds --url <url>` on the user's own
+# machine before adding one, and prefer what it reports over this file.
+#
+# text:      full      the paper gets the whole article
+#            mixed     some items full, some short (still useful; teasers become briefs)
+#            headlines paywalled or teaser-only: add with brief_only: true
+#            untested  blocked our test server; often works from a home connection
+# cadence:   daily | weekly   (weekly sources need lookback_hours: 168 to be caught)
+# suggest:   starting values for the feed entry in config.yaml
+#
+# Paywalled publications with full-text access for subscribers are better added
+# as Calibre recipes (see `calibre:` in config.example.yaml), off by default.
+# Substack: any publication's feed is <publication-url>/feed.
+
+sources:
+- name: BBC News World
+  url: https://feeds.bbci.co.uk/news/world/rss.xml
+  topics:
+  - world
+  text: full
+  cadence: daily
+  suggest:
+    priority: 3
+    max_articles: 8
+    auto_section: true
+- name: Al Jazeera
+  url: https://www.aljazeera.com/xml/rss/all.xml
+  topics:
+  - world
+  - middle-east
+  text: mixed
+  cadence: daily
+  suggest:
+    priority: 3
+    max_articles: 8
+    auto_section: true
+- name: France 24
+  url: https://www.france24.com/en/rss
+  topics:
+  - world
+  - europe
+  - africa
+  text: headlines
+  cadence: daily
+  suggest:
+    priority: 2
+    max_articles: 6
+    auto_section: true
+    brief_only: true
+- name: Semafor
+  url: https://www.semafor.com/rss.xml
+  topics:
+  - world
+  - business
+  - middle-east
+  text: mixed
+  cadence: daily
+  suggest:
+    priority: 3
+    max_articles: 6
+    auto_section: true
+- name: The Guardian World
+  url: https://www.theguardian.com/world/rss
+  topics:
+  - world
+  - europe
+  text: untested
+  cadence: daily
+  suggest:
+    priority: 3
+    max_articles: 8
+    auto_section: true
+- name: NPR News
+  url: https://feeds.npr.org/1001/rss.xml
+  topics:
+  - world
+  - us
+  text: untested
+  cadence: daily
+  suggest:
+    priority: 3
+    max_articles: 6
+    auto_section: true
+- name: The National (UAE)
+  url: https://www.thenationalnews.com/arc/outboundfeeds/rss/?outputType=xml
+  topics:
+  - middle-east
+  - uae
+  - gulf
+  - business
+  text: mixed
+  cadence: daily
+  suggest:
+    priority: 4
+    max_articles: 12
+    auto_section: true
+- name: Gulf News
+  url: https://gulfnews.com/feed
+  topics:
+  - middle-east
+  - uae
+  - gulf
+  text: full
+  cadence: daily
+  suggest:
+    priority: 3
+    max_articles: 8
+    auto_section: true
+- name: Asharq Al-Awsat
+  url: https://english.aawsat.com/feed
+  topics:
+  - middle-east
+  - saudi
+  - gulf
+  - world
+  text: full
+  cadence: daily
+  suggest:
+    priority: 3
+    max_articles: 8
+    auto_section: true
+- name: Al-Monitor
+  url: https://www.al-monitor.com/rss
+  topics:
+  - middle-east
+  text: mixed
+  cadence: daily
+  suggest:
+    priority: 3
+    max_articles: 6
+    auto_section: true
+- name: Middle East Eye
+  url: https://www.middleeasteye.net/rss
+  topics:
+  - middle-east
+  text: full
+  cadence: daily
+  suggest:
+    priority: 2
+    max_articles: 6
+    auto_section: true
+- name: Mint (economy)
+  url: https://www.livemint.com/rss/economy
+  topics:
+  - india
+  - economy
+  text: full
+  cadence: daily
+  suggest:
+    priority: 4
+    max_articles: 8
+    auto_section: true
+- name: Mint (markets)
+  url: https://www.livemint.com/rss/markets
+  topics:
+  - india
+  - markets
+  text: full
+  cadence: daily
+  suggest:
+    priority: 3
+    max_articles: 6
+    auto_section: true
+- name: BusinessLine (economy)
+  url: https://www.thehindubusinessline.com/economy/feeder/default.rss
+  topics:
+  - india
+  - economy
+  text: full
+  cadence: daily
+  suggest:
+    priority: 3
+    max_articles: 6
+    auto_section: true
+- name: Indian Express (business)
+  url: https://indianexpress.com/section/business/feed/
+  topics:
+  - india
+  - business
+  text: full
+  cadence: daily
+  suggest:
+    priority: 3
+    max_articles: 6
+    auto_section: true
+- name: Economic Times
+  url: https://economictimes.indiatimes.com/rssfeedsdefault.cms
+  topics:
+  - india
+  - business
+  - markets
+  text: full
+  cadence: daily
+  suggest:
+    priority: 2
+    max_articles: 6
+    auto_section: true
+- name: Business Standard (economy)
+  url: https://www.business-standard.com/rss/economy-102.rss
+  topics:
+  - india
+  - economy
+  text: mixed
+  cadence: daily
+  suggest:
+    priority: 2
+    max_articles: 6
+    auto_section: true
+- name: South China Morning Post
+  url: https://www.scmp.com/rss/91/feed
+  topics:
+  - asia
+  - china
+  - world
+  text: headlines
+  cadence: daily
+  suggest:
+    priority: 2
+    max_articles: 6
+    auto_section: true
+    brief_only: true
+- name: Nikkei Asia
+  url: https://asia.nikkei.com/rss/feed/nar
+  topics:
+  - asia
+  - japan
+  - business
+  text: mixed
+  cadence: daily
+  suggest:
+    priority: 3
+    max_articles: 6
+    auto_section: true
+- name: The Africa Report
+  url: https://www.theafricareport.com/feed/
+  topics:
+  - africa
+  - business
+  text: mixed
+  cadence: daily
+  suggest:
+    priority: 3
+    max_articles: 4
+    auto_section: true
+- name: Morning Brew
+  url: https://www.morningbrew.com/feed
+  topics:
+  - business
+  - markets
+  - us
+  text: full
+  cadence: daily
+  suggest:
+    priority: 3
+    max_articles: 6
+    auto_section: true
+- name: BBC Business
+  url: https://feeds.bbci.co.uk/news/business/rss.xml
+  topics:
+  - business
+  - economy
+  - world
+  text: full
+  cadence: daily
+  suggest:
+    priority: 3
+    max_articles: 6
+    auto_section: true
+- name: Fortune
+  url: https://fortune.com/feed
+  topics:
+  - business
+  - us
+  text: full
+  cadence: daily
+  suggest:
+    priority: 2
+    max_articles: 4
+    auto_section: true
+- name: FT Emerging Markets
+  url: https://www.ft.com/markets/emerging?format=rss
+  topics:
+  - markets
+  - emerging-markets
+  - middle-east
+  - india
+  - asia
+  text: headlines
+  cadence: daily
+  suggest:
+    priority: 3
+    max_articles: 6
+    auto_section: true
+    brief_only: true
+- name: FT Home
+  url: https://www.ft.com/rss/home
+  topics:
+  - world
+  - business
+  - markets
+  text: headlines
+  cadence: daily
+  suggest:
+    priority: 3
+    max_articles: 8
+    auto_section: true
+    brief_only: true
+- name: WSJ Markets
+  url: https://feeds.content.dowjones.io/public/rss/RSSMarketsMain
+  topics:
+  - markets
+  - us
+  text: headlines
+  cadence: daily
+  suggest:
+    priority: 2
+    max_articles: 6
+    auto_section: true
+    brief_only: true
+- name: NYT Business
+  url: https://rss.nytimes.com/services/xml/rss/nyt/Business.xml
+  topics:
+  - business
+  - us
+  text: headlines
+  cadence: daily
+  suggest:
+    priority: 2
+    max_articles: 6
+    auto_section: true
+    brief_only: true
+- name: 'Economist: The world this week'
+  url: https://www.economist.com/the-world-this-week/rss.xml
+  topics:
+  - world
+  - economy
+  text: headlines
+  cadence: weekly
+  suggest:
+    priority: 3
+    max_articles: 4
+    brief_only: true
+    lookback_hours: 168
+- name: Project Syndicate
+  url: https://www.project-syndicate.org/rss
+  topics:
+  - economy
+  - world
+  - opinion
+  text: mixed
+  cadence: daily
+  suggest:
+    priority: 3
+    max_articles: 4
+    auto_section: true
+    lookback_hours: 48
+- name: Noahpinion
+  url: https://www.noahpinion.blog/feed
+  topics:
+  - economy
+  - tech
+  text: full
+  cadence: weekly
+  suggest:
+    priority: 3
+    max_articles: 1
+    longform: true
+    lookback_hours: 72
+- name: Net Interest
+  url: https://www.netinterest.co/feed
+  topics:
+  - finance
+  - banking
+  text: full
+  cadence: weekly
+  suggest:
+    priority: 4
+    max_articles: 1
+    longform: true
+    lookback_hours: 168
+- name: Marginal Revolution
+  url: https://marginalrevolution.com/feed
+  topics:
+  - economy
+  - ideas
+  text: mixed
+  cadence: daily
+  suggest:
+    priority: 2
+    max_articles: 4
+    brief_only: true
+- name: Musings on Markets (Damodaran)
+  url: https://aswathdamodaran.substack.com/feed
+  topics:
+  - finance
+  - valuation
+  - markets
+  text: full
+  cadence: weekly
+  suggest:
+    priority: 4
+    max_articles: 1
+    longform: true
+    lookback_hours: 168
+- name: Stratechery (free articles)
+  url: https://stratechery.com/feed/
+  topics:
+  - tech
+  - strategy
+  text: mixed
+  cadence: weekly
+  suggest:
+    priority: 5
+    max_articles: 2
+    lookback_hours: 48
+- name: Import AI
+  url: https://importai.substack.com/feed
+  topics:
+  - ai
+  - research
+  text: full
+  cadence: weekly
+  suggest:
+    priority: 4
+    max_articles: 1
+    longform: true
+    lookback_hours: 168
+- name: Understanding AI
+  url: https://www.understandingai.org/feed
+  topics:
+  - ai
+  - policy
+  text: full
+  cadence: weekly
+  suggest:
+    priority: 4
+    max_articles: 1
+    longform: true
+    lookback_hours: 168
+- name: AI as Normal Technology
+  url: https://www.aisnakeoil.com/feed
+  topics:
+  - ai
+  - policy
+  text: full
+  cadence: weekly
+  suggest:
+    priority: 4
+    max_articles: 1
+    longform: true
+    lookback_hours: 168
+- name: Interconnects
+  url: https://www.interconnects.ai/feed
+  topics:
+  - ai
+  - research
+  text: full
+  cadence: weekly
+  suggest:
+    priority: 4
+    max_articles: 1
+    longform: true
+    lookback_hours: 168
+- name: Exponential View
+  url: https://www.exponentialview.co/feed
+  topics:
+  - ai
+  - tech
+  - economy
+  text: mixed
+  cadence: weekly
+  suggest:
+    priority: 4
+    max_articles: 1
+    longform: true
+    lookback_hours: 168
+- name: Latent Space
+  url: https://www.latent.space/feed
+  topics:
+  - ai
+  - engineering
+  text: full
+  cadence: weekly
+  suggest:
+    priority: 3
+    max_articles: 1
+    longform: true
+    lookback_hours: 72
+- name: One Useful Thing
+  url: https://www.oneusefulthing.org/feed
+  topics:
+  - ai
+  - work
+  - education
+  text: full
+  cadence: weekly
+  suggest:
+    priority: 4
+    max_articles: 1
+    longform: true
+    lookback_hours: 72
+- name: The Pragmatic Engineer
+  url: https://newsletter.pragmaticengineer.com/feed
+  topics:
+  - tech
+  - engineering
+  text: full
+  cadence: weekly
+  suggest:
+    priority: 3
+    max_articles: 1
+    longform: true
+    lookback_hours: 72
+- name: MIT Technology Review
+  url: https://www.technologyreview.com/feed/
+  topics:
+  - tech
+  - ai
+  - science
+  text: full
+  cadence: daily
+  suggest:
+    priority: 3
+    max_articles: 4
+    lookback_hours: 48
+- name: Ars Technica
+  url: https://feeds.arstechnica.com/arstechnica/index
+  topics:
+  - tech
+  - science
+  text: full
+  cadence: daily
+  suggest:
+    priority: 2
+    max_articles: 4
+    auto_section: true
+- name: WIRED
+  url: https://www.wired.com/feed/rss
+  topics:
+  - tech
+  - culture
+  text: full
+  cadence: daily
+  suggest:
+    priority: 2
+    max_articles: 4
+    auto_section: true
+- name: The Verge
+  url: https://www.theverge.com/rss/index.xml
+  topics:
+  - tech
+  - consumer
+  text: mixed
+  cadence: daily
+  suggest:
+    priority: 2
+    max_articles: 4
+    auto_section: true
+- name: Rest of World
+  url: https://restofworld.org/feed/latest
+  topics:
+  - tech
+  - emerging-markets
+  - asia
+  - africa
+  text: full
+  cadence: weekly
+  suggest:
+    priority: 3
+    max_articles: 3
+    auto_section: true
+    lookback_hours: 48
+- name: Simon Willison
+  url: https://simonwillison.net/atom/everything/
+  topics:
+  - ai
+  - engineering
+  text: mixed
+  cadence: daily
+  suggest:
+    priority: 3
+    max_articles: 4
+    brief_only: true
+- name: 'Hacker News: Best'
+  url: https://hnrss.org/best
+  topics:
+  - tech
+  text: headlines
+  cadence: daily
+  suggest:
+    priority: 2
+    max_articles: 6
+    brief_only: true
+- name: TechCrunch
+  url: https://techcrunch.com/feed/
+  topics:
+  - tech
+  - startups
+  text: untested
+  cadence: daily
+  suggest:
+    priority: 2
+    max_articles: 4
+    auto_section: true
+- name: ScienceDaily
+  url: https://www.sciencedaily.com/rss/top/science.xml
+  topics:
+  - science
+  text: full
+  cadence: daily
+  suggest:
+    priority: 2
+    max_articles: 4
+- name: Quanta Magazine
+  url: https://www.quantamagazine.org/feed/
+  topics:
+  - science
+  - math
+  - long-reads
+  text: full
+  cadence: weekly
+  suggest:
+    priority: 3
+    max_articles: 2
+    longform: true
+    lookback_hours: 168
+- name: Nature (news)
+  url: https://www.nature.com/nature.rss
+  topics:
+  - science
+  text: mixed
+  cadence: weekly
+  suggest:
+    priority: 2
+    max_articles: 3
+    lookback_hours: 168
+- name: Carbon Brief
+  url: https://www.carbonbrief.org/feed/
+  topics:
+  - climate
+  - energy
+  text: untested
+  cadence: daily
+  suggest:
+    priority: 3
+    max_articles: 3
+- name: The Atlantic
+  url: https://www.theatlantic.com/feed/all/
+  topics:
+  - long-reads
+  - us
+  - ideas
+  text: full
+  cadence: daily
+  suggest:
+    priority: 3
+    max_articles: 4
+    longform: true
+    lookback_hours: 48
+- name: Aeon
+  url: https://aeon.co/feed.rss
+  topics:
+  - long-reads
+  - ideas
+  - philosophy
+  text: mixed
+  cadence: weekly
+  suggest:
+    priority: 3
+    max_articles: 2
+    longform: true
+    lookback_hours: 168
+- name: Noema
+  url: https://www.noemamag.com/feed/
+  topics:
+  - long-reads
+  - ideas
+  text: full
+  cadence: weekly
+  suggest:
+    priority: 3
+    max_articles: 1
+    longform: true
+    lookback_hours: 336
+- name: Farnam Street
+  url: https://fs.blog/feed/
+  topics:
+  - ideas
+  - self-improvement
+  text: mixed
+  cadence: weekly
+  suggest:
+    priority: 2
+    max_articles: 1
+    lookback_hours: 168
+- name: BBC Sport
+  url: https://feeds.bbci.co.uk/sport/rss.xml
+  topics:
+  - sport
+  text: mixed
+  cadence: daily
+  suggest:
+    priority: 2
+    max_articles: 6

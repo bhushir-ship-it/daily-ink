@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "daily-ink"
+version = "1.0.0"
+license = { text = "MIT" }
+readme = "README.md"
+description = "A personal morning newspaper for Kindle and other e-readers: RSS, newsletters and Calibre recipes, edited to a reading budget and delivered as an EPUB."
+requires-python = ">=3.10"
+dependencies = [
+  "feedparser>=6.0",
+  "requests>=2.31",
+  "trafilatura>=1.8",
+  "beautifulsoup4>=4.12",
+  "lxml>=5.0",
+  "EbookLib>=0.18",
+  "Jinja2>=3.1",
+  "PyYAML>=6.0",
+  "python-dotenv>=1.0",
+  "Pillow>=10.1",
+  "tzdata; sys_platform == 'win32'",  # Windows has no IANA time zone database
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+dailyink = "dailyink.cli:main"
+
+[tool.setuptools]
+packages = ["dailyink", "dailyink.sources"]
+
+[tool.setuptools.package-data]
+dailyink = ["templates/*", "fonts/*"]

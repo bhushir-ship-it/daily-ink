@@ -1,0 +1,213 @@
+# Daily Ink configuration. Copy to config.yaml and edit (or let your coding
+# agent do it: see AGENTS.md). Secrets (Kindle address, email password) go in
+# .env, never here. Edits take effect at the next edition; no restart needed.
+#
+# Check your changes with:  dailyink doctor   and   dailyink preview
+
+title: The Daily Ink                # the masthead
+tagline: All the news I actually read
+reader_name:                        # optional: "Compiled 6:30 AM for <name>"
+timezone: UTC                       # IANA name, e.g. Asia/Dubai, Europe/London, America/New_York
+schedule: "06:30"                   # when `dailyink schedule` publishes, in the timezone above
+lookback_hours: 26                  # default window for new posts (feeds can override)
+images: true                        # false: smaller, text-only paper (good on metered internet)
+max_image_width: 800
+
+output_dir: output                  # EPUBs are kept here (relative to this file)
+state_file: state/seen.json         # remembers what was already sent
+calibre_path:                       # only if Calibre's ebook-convert isn't found automatically
+
+# --------------------------------------------------------------------------
+# Reading budget. The editor scores every candidate story and fills this much
+# reading time: markets page, one long read, full articles taking turns across
+# sections (best first), then "In brief" headlines for the next best stories.
+budget:
+  total_minutes: 30                 # aim for this much reading...
+  max_minutes: 40                   # ...and never more than this
+  markets_minutes: 2
+  long_read_min_minutes: 5
+  long_read_max_minutes: 10         # 0 turns the long read off
+  max_article_minutes: 6            # longer pieces become briefs (unless picked as the long read)
+  section_minutes:                  # cap per section; the overall budget still applies
+    World: 7
+    Business & Markets: 7
+    Tech & AI: 7
+    Ideas & Long Reads: 4
+  briefs: 12
+  briefs_per_section: 4
+
+# Sections, in paper order. The long read gets its own section after these.
+section_order:
+  - World
+  - Business & Markets
+  - Tech & AI
+  - Ideas & Long Reads
+long_read_section: The Long Read
+
+# What you care about, per section. Stories are scored on these words (a hit in
+# the headline counts triple), and sources with auto_section file each story
+# under the section it matches best. Short ALL-CAPS words (AI, GDP) match
+# case-sensitively.
+interests:
+  World: [election, war, ceasefire, summit, sanctions, diplomacy, United Nations, NATO, refugees]
+  Business & Markets: [economy, inflation, interest rates, central bank, Federal Reserve, GDP,
+                       recession, tariffs, trade, stocks, bonds, earnings, IPO, merger, oil prices]
+  Tech & AI: [AI, artificial intelligence, LLM, OpenAI, Anthropic, Google, Nvidia, chips,
+              semiconductors, data centers, robotics, cybersecurity, startup]
+
+# Headlines matching any of these (case-insensitive regexes) are dropped.
+skip_titles: ["\\bcartoon\\b", "crossword", "\\bquiz\\b", "horoscope", "\\bpuzzle\\b", "^in pictures",
+              "^watch:", "^video:", "^photos?:", "^podcast", "sudoku", "wordle"]
+
+# --------------------------------------------------------------------------
+# Sources. Pick more from catalog/sources.yaml, or find any site's feed with
+# `dailyink discover <site>`, and test with `dailyink check-feeds`.
+#
+#   priority      1 (filler) to 5 (must read)
+#   max_articles  candidates fetched per run (the editor decides what's printed)
+#   auto_section  file each story under the interest it matches best
+#   longform      can be chosen as the daily long read
+#   brief_only    headlines/teasers: only ever used in "In brief"
+#   lookback_hours  wider window for weekly writers (168 = a week)
+#   cookie_env    env var with a login cookie, for paid newsletters you subscribe to
+feeds:
+  # --- World ---
+  - url: https://feeds.bbci.co.uk/news/world/rss.xml
+    name: BBC News
+    section: World
+    priority: 3
+    max_articles: 8
+    auto_section: true
+
+  - url: https://www.aljazeera.com/xml/rss/all.xml
+    name: Al Jazeera
+    section: World
+    priority: 3
+    max_articles: 6
+    auto_section: true
+
+  # --- Business & Markets ---
+  - url: https://feeds.bbci.co.uk/news/business/rss.xml
+    name: BBC Business
+    section: Business & Markets
+    priority: 3
+    max_articles: 6
+    auto_section: true
+
+  - url: https://www.morningbrew.com/feed
+    name: Morning Brew
+    section: Business & Markets
+    priority: 3
+    max_articles: 6
+    auto_section: true
+
+  - url: https://www.ft.com/rss/home
+    name: Financial Times
+    section: Business & Markets
+    priority: 3
+    max_articles: 6
+    auto_section: true
+    brief_only: true                # headlines only (paywalled)
+
+  # --- Tech & AI ---
+  - url: https://www.technologyreview.com/feed/
+    name: MIT Technology Review
+    section: Tech & AI
+    priority: 3
+    max_articles: 4
+    lookback_hours: 48
+
+  - url: https://feeds.arstechnica.com/arstechnica/index
+    name: Ars Technica
+    section: Tech & AI
+    priority: 2
+    max_articles: 4
+    auto_section: true
+
+  - url: https://www.oneusefulthing.org/feed
+    name: One Useful Thing
+    section: Tech & AI
+    priority: 4
+    max_articles: 1
+    longform: true
+    lookback_hours: 168
+
+  # --- Ideas & Long Reads ---
+  - url: https://www.theatlantic.com/feed/all/
+    name: The Atlantic
+    section: Ideas & Long Reads
+    priority: 3
+    max_articles: 4
+    longform: true
+    lookback_hours: 48
+
+  - url: https://www.quantamagazine.org/feed/
+    name: Quanta Magazine
+    section: Ideas & Long Reads
+    priority: 3
+    max_articles: 2
+    longform: true
+    lookback_hours: 168
+
+# --------------------------------------------------------------------------
+# Calibre news recipes: full articles from publications that are hard to scrape.
+# Needs Calibre (bundled in the Docker image). Only enable recipes for
+# publications you subscribe to, and follow their terms. Recipe names are
+# Calibre's built-in titles: run `ebook-convert --list-recipes` to see them.
+calibre:
+  - recipe: Bloomberg
+    enabled: false
+    section: Business & Markets     # for stories that match no interest
+    priority: 3
+    max_articles: 80                # candidates for the editor (the recipe fetches ~130)
+    exclude_sections: [Pursuits, Weekend]
+    section_bonus: {AI: 2, Technology: 2, Economics: 1, Money: -2}
+
+  - recipe: The Economist
+    enabled: false
+    section: World
+    priority: 4
+    max_articles: 60
+
+# --------------------------------------------------------------------------
+# Markets page: last close, day, 1-month and 3-month change. Data from Yahoo
+# Finance (no key needed); symbols as on finance.yahoo.com. A wrong symbol is
+# named in the log.
+markets:
+  enabled: false
+  groups:
+    My holdings: [AAPL, MSFT, VOO]
+    Benchmarks: ["^GSPC", "^IXIC", "^VIX", "^TNX", "^FTSE", "^N225"]
+    Commodities, crypto & FX: [BZ=F, GC=F, BTC-USD, EURUSD=X]
+  tickers:                          # short ticker shown in the first column
+    "^GSPC": SPX
+    "^IXIC": COMP
+    "^TNX": US10Y
+    "^FTSE": FTSE
+    "^N225": NIKKEI
+    BZ=F: BRENT
+    GC=F: GOLD
+    BTC-USD: BTC
+    EURUSD=X: EURUSD
+  labels:                           # full name shown in the second column
+    "^GSPC": S&P 500
+    "^IXIC": Nasdaq Composite
+    "^VIX": VIX
+    "^TNX": US 10-year yield
+    "^FTSE": FTSE 100
+    "^N225": Nikkei 225
+    BZ=F: Brent crude
+    GC=F: Gold
+    BTC-USD: Bitcoin
+    EURUSD=X: EUR/USD
+
+# --------------------------------------------------------------------------
+# Delivery. Leave the *_env lines as they are: they are the NAMES of entries in
+# .env, where your real Kindle address(es), sender address and app password go.
+email:
+  enabled: true                     # false: only write EPUBs to output_dir
+  smtp_host: smtp.gmail.com
+  smtp_port: 465
+  kindle_address_env: KINDLE_EMAIL
+  sender_env: SMTP_USER
+  password_env: SMTP_PASSWORD

@@ -1,0 +1,15 @@
+# Personal settings and secrets: never commit
+.env
+config.yaml
+config.yaml.bak-*
+# Generated
+output/
+state/
+logs/
+test-run.log
+*.epub
+# Python
+__pycache__/
+*.egg-info/
+.venv/
+.pytest_cache/

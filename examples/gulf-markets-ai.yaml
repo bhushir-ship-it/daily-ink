@@ -1,0 +1,388 @@
+# Example profile: a reader in Dubai following the Gulf, India, markets and deep
+# AI coverage, with Bloomberg via Calibre (needs a subscription) and a markets page.
+# Copy over config.yaml to start from it, then adjust.
+
+title: The Gulf Ledger
+tagline: Gulf, India, markets and AI before breakfast
+timezone: Asia/Dubai              # GST, GMT+4
+schedule: "06:30"
+lookback_hours: 26                # default window for new posts (feeds can override)
+images: true                      # false makes a smaller, text-only paper
+max_image_width: 800
+reader_name:
+
+output_dir: output                # EPUBs are kept here (relative to this file)
+state_file: state/seen.json       # remembers what was already sent
+
+# --------------------------------------------------------------------------
+# Reading budget. The editor scores every candidate story and fills this much
+# reading time: markets page, one long read, full articles round-robin across
+# sections (best first), then "In brief" headlines for the next best stories.
+# The last story added may run past total_minutes, but never past max_minutes.
+budget:
+  total_minutes: 30               # aim for this much reading...
+  max_minutes: 40                 # ...and never more than this
+  markets_minutes: 2
+  long_read_min_minutes: 5        # the long read is 5-10 minutes; 0 max turns it off
+  long_read_max_minutes: 10
+  max_article_minutes: 6          # longer pieces go to "In brief" (unless chosen as the long read)
+  section_minutes:                # cap per section; the total cap above still applies
+    Middle East: 8
+    India: 6
+    Economy & Markets: 7
+    Tech & AI: 8
+    Ideas & Long Reads: 4
+  briefs: 12
+  briefs_per_section: 4
+
+# Sections, in paper order. The long read gets its own section after these.
+section_order:
+  - Middle East
+  - India
+  - Economy & Markets
+  - Tech & AI
+  - Ideas & Long Reads
+long_read_section: The Long Read
+
+# What you care about. Stories are scored on these words (a hit in the headline
+# counts triple), and sources with auto_section move each story to the section
+# it matches best. Short ALL-CAPS words (AI, UAE, RBI) match case-sensitively.
+interests:
+  Middle East: [Middle East, Gulf, GCC, Saudi, Riyadh, UAE, Emirates, Emirati, Dubai, Abu Dhabi,
+                Qatar, Doha, Kuwait, Oman, Bahrain, Iran, Iranian, Tehran, Israel, Israeli, Gaza,
+                Lebanon, Syria, Iraq, Egypt, Jordan, Yemen, Houthi, Red Sea, Hormuz, OPEC, Aramco,
+                ADNOC, Mubadala, ADIA, PIF, Neom, Emaar, DP World, Etihad, Tadawul]
+  India: [India, Indian, Modi, New Delhi, Delhi, Mumbai, Bengaluru, rupee, RBI, Reserve Bank of India,
+          Sensex, Nifty, SEBI, Adani, Ambani, Reliance, Tata, Infosys, Wipro, HDFC, Zerodha, Flipkart]
+  Economy & Markets: [economy, economic, inflation, interest rates, Federal Reserve, Fed, ECB,
+                      central bank, GDP, recession, tariff, tariffs, trade war, Treasury, Treasuries,
+                      bond, bonds, yields, dollar, oil prices, Brent, stocks, equities, S&P 500,
+                      Nasdaq, earnings, IPO, private equity, private credit, hedge fund, investors]
+  Tech & AI: [AI, artificial intelligence, machine learning, LLM, LLMs, OpenAI, Anthropic, Claude,
+              ChatGPT, Gemini, DeepMind, Nvidia, GPU, GPUs, chip, chips, semiconductor,
+              semiconductors, TSMC, data center, data centers, compute, AI agents, robotics]
+
+# Headlines matching any of these (case-insensitive regexes) are dropped.
+skip_titles: ["\\bcartoon\\b", "crossword", "\\bquiz\\b", "horoscope", "\\bpuzzle\\b", "^in pictures",
+              "^watch:", "^video:", "^photos?:", "^podcast", "sudoku", "wordle"]
+
+# --------------------------------------------------------------------------
+# Bloomberg via Calibre (only if you subscribe). Bloomberg's feed has no Middle
+# East or India section, so all ~130 daily stories go to the editor, which keeps
+# the ones matching your interests (a story about Aramco is filed under Middle East).
+calibre:
+  - recipe: Bloomberg
+    enabled: true
+    section: Economy & Markets
+    priority: 3
+    max_articles: 80
+    exclude_sections: [Pursuits, Weekend]
+    section_bonus: {AI: 3, Technology: 2, Economics: 1, Opinion: 1, Money: -2, Green: -1}
+
+# --------------------------------------------------------------------------
+# Markets page. Yahoo Finance symbols: look them up on finance.yahoo.com.
+# A symbol that fails is named in the log; fix it here.
+markets:
+  enabled: true
+  groups:
+    Holdings (replace with yours): [MSFT, NVDA, VOO, GLD]
+    Benchmarks: ["^GSPC", "^IXIC", "^VIX", "^TNX", "^TASI.SR", DFMGI.AE, FADGI.FGI, "^NSEI", "^BSESN"]
+    Big names: [NVDA, MSFT, GOOGL, META, AAPL, 2222.SR, RELIANCE.NS, HDFCBANK.NS, EMAAR.AE]
+    Commodities, crypto & FX: [BZ=F, GC=F, BTC-USD, INR=X]
+  tickers:                         # short ticker shown in the first column
+    "^GSPC": SPX
+    "^IXIC": COMP
+    "^VIX": VIX
+    "^TNX": US10Y
+    "^TASI.SR": TASI
+    DFMGI.AE: DFMGI
+    FADGI.FGI: ADX
+    "^NSEI": NIFTY
+    "^BSESN": SENSEX
+    2222.SR: "2222"
+    RELIANCE.NS: RELIANCE
+    HDFCBANK.NS: HDFCBANK
+    EMAAR.AE: EMAAR
+    BZ=F: BRENT
+    GC=F: GOLD
+    BTC-USD: BTC
+    INR=X: USDINR
+  labels:                          # full name shown in the second column
+    "^GSPC": S&P 500
+    "^IXIC": Nasdaq Composite
+    "^VIX": VIX
+    "^TNX": US 10-year yield
+    "^TASI.SR": Saudi Tadawul (TASI)
+    DFMGI.AE: Dubai DFM General
+    FADGI.FGI: Abu Dhabi FTSE ADX
+    "^NSEI": Nifty 50
+    "^BSESN": Sensex
+    2222.SR: Saudi Aramco
+    RELIANCE.NS: Reliance Industries
+    HDFCBANK.NS: HDFC Bank
+    EMAAR.AE: Emaar Properties
+    BZ=F: Brent crude
+    GC=F: Gold
+    BTC-USD: Bitcoin
+    INR=X: USD/INR
+
+# --------------------------------------------------------------------------
+# Sources. priority: 1 (filler) to 5 (must read). max_articles: candidates
+# fetched per run (the editor decides what's printed). longform: can be the
+# long read. brief_only: short items, only ever used in "In brief".
+# lookback_hours: wider window for weekly writers so they aren't missed.
+feeds:
+  # --- Middle East: daily news ---
+  - url: https://www.thenationalnews.com/arc/outboundfeeds/rss/?outputType=xml
+    name: "The National"
+    section: Middle East
+    priority: 4
+    max_articles: 12
+    auto_section: true
+
+  - url: https://gulfnews.com/feed
+    name: "Gulf News"
+    section: Middle East
+    priority: 3
+    max_articles: 8
+    auto_section: true
+
+  - url: https://english.aawsat.com/feed
+    name: "Asharq Al-Awsat"
+    section: Middle East
+    priority: 3
+    max_articles: 8
+    auto_section: true
+
+  - url: https://www.al-monitor.com/rss
+    name: "Al-Monitor"
+    section: Middle East
+    priority: 3
+    max_articles: 6
+    auto_section: true
+
+  # --- India: daily news ---
+  - url: https://www.livemint.com/rss/economy
+    name: "Mint"
+    section: India
+    priority: 4
+    max_articles: 8
+    auto_section: true
+
+  - url: https://www.livemint.com/rss/markets
+    name: "Mint Markets"
+    section: India
+    priority: 3
+    max_articles: 6
+    auto_section: true
+
+  - url: https://www.thehindubusinessline.com/economy/feeder/default.rss
+    name: "BusinessLine"
+    section: India
+    priority: 3
+    max_articles: 6
+    auto_section: true
+
+  - url: https://indianexpress.com/section/business/feed/
+    name: "Indian Express"
+    section: India
+    priority: 3
+    max_articles: 6
+    auto_section: true
+
+  - url: https://economictimes.indiatimes.com/rssfeedsdefault.cms
+    name: "Economic Times"
+    section: India
+    priority: 2
+    max_articles: 6
+    auto_section: true
+
+  # --- Economy & finance: analysis ---
+  - url: https://www.project-syndicate.org/rss
+    name: "Project Syndicate"
+    section: Economy & Markets
+    priority: 3
+    max_articles: 4
+    auto_section: true
+    lookback_hours: 48
+
+  - url: https://www.netinterest.co/feed
+    name: "Net Interest"
+    section: Economy & Markets
+    priority: 4
+    max_articles: 1
+    longform: true
+    lookback_hours: 168
+
+  - url: https://www.noahpinion.blog/feed
+    name: "Noahpinion"
+    section: Economy & Markets
+    priority: 3
+    max_articles: 1
+    longform: true
+    lookback_hours: 72
+
+  - url: https://marginalrevolution.com/feed
+    name: "Marginal Revolution"
+    section: Economy & Markets
+    priority: 2
+    max_articles: 4
+    brief_only: true
+
+  # --- Business news (from feeder.co's business list; full text checked) ---
+  - url: https://www.morningbrew.com/feed
+    name: "Morning Brew"
+    section: Economy & Markets
+    priority: 3
+    max_articles: 6
+    auto_section: true
+
+  - url: https://feeds.bbci.co.uk/news/business/rss.xml
+    name: "BBC Business"
+    section: Economy & Markets
+    priority: 3
+    max_articles: 6
+    auto_section: true
+
+  - url: https://fortune.com/feed
+    name: "Fortune"
+    section: Economy & Markets
+    priority: 2
+    max_articles: 4
+    auto_section: true
+
+  # Headlines only (paywalled): used in "In brief" with a link to the original.
+  - url: https://www.ft.com/markets/emerging?format=rss
+    name: "FT Emerging Markets"
+    section: Economy & Markets
+    priority: 3
+    max_articles: 6
+    auto_section: true
+    brief_only: true
+
+  # --- Tech & AI: deep coverage ---
+  - url: https://stratechery.com/feed/
+    name: "Stratechery"
+    section: Tech & AI
+    priority: 5
+    max_articles: 2
+    lookback_hours: 48
+
+  - url: https://importai.substack.com/feed
+    name: "Import AI"
+    section: Tech & AI
+    priority: 4
+    max_articles: 1
+    longform: true
+    lookback_hours: 168
+
+  - url: https://www.understandingai.org/feed
+    name: "Understanding AI"
+    section: Tech & AI
+    priority: 4
+    max_articles: 1
+    longform: true
+    lookback_hours: 168
+
+  - url: https://www.aisnakeoil.com/feed
+    name: "AI as Normal Technology"
+    section: Tech & AI
+    priority: 4
+    max_articles: 1
+    longform: true
+    lookback_hours: 168
+
+  - url: https://www.interconnects.ai/feed
+    name: "Interconnects"
+    section: Tech & AI
+    priority: 4
+    max_articles: 1
+    longform: true
+    lookback_hours: 168
+
+  - url: https://www.exponentialview.co/feed
+    name: "Exponential View"
+    section: Tech & AI
+    priority: 4
+    max_articles: 1
+    longform: true
+    lookback_hours: 168
+
+  - url: https://www.latent.space/feed
+    name: "Latent Space"
+    section: Tech & AI
+    priority: 3
+    max_articles: 1
+    longform: true
+    lookback_hours: 72
+
+  - url: https://www.technologyreview.com/feed/
+    name: "MIT Technology Review"
+    section: Tech & AI
+    priority: 3
+    max_articles: 4
+    lookback_hours: 48
+
+  - url: https://restofworld.org/feed/latest
+    name: "Rest of World"
+    section: Tech & AI
+    priority: 3
+    max_articles: 3
+    auto_section: true
+    lookback_hours: 48
+
+  - url: https://feeds.arstechnica.com/arstechnica/index
+    name: "Ars Technica"
+    section: Tech & AI
+    priority: 2
+    max_articles: 4
+    auto_section: true
+
+  - url: https://simonwillison.net/atom/everything/
+    name: "Simon Willison"
+    section: Tech & AI
+    priority: 3
+    max_articles: 4
+    brief_only: true
+
+  # --- Long reads ---
+  - url: https://www.theatlantic.com/feed/all/
+    name: "The Atlantic"
+    section: Ideas & Long Reads
+    priority: 3
+    max_articles: 4
+    longform: true
+    lookback_hours: 48
+
+  - url: https://aeon.co/feed.rss
+    name: "Aeon"
+    section: Ideas & Long Reads
+    priority: 3
+    max_articles: 2
+    longform: true
+    lookback_hours: 168
+
+  - url: https://www.quantamagazine.org/feed/
+    name: "Quanta"
+    section: Ideas & Long Reads
+    priority: 3
+    max_articles: 2
+    longform: true
+    lookback_hours: 168
+
+  - url: https://www.noemamag.com/feed/
+    name: "Noema"
+    section: Ideas & Long Reads
+    priority: 3
+    max_articles: 1
+    longform: true
+    lookback_hours: 336
+
+# Leave this section as it is: the *_env names point at entries in .env.
+email:
+  enabled: true
+  smtp_host: smtp.gmail.com
+  smtp_port: 465
+  kindle_address_env: KINDLE_EMAIL
+  sender_env: SMTP_USER
+  password_env: SMTP_PASSWORD

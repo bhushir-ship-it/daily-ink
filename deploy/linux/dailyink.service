@@ -1,0 +1,11 @@
+[Unit]
+Description=Build Daily Ink and send it
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+# Change if you cloned somewhere else.
+WorkingDirectory=%h/daily-ink
+ExecStart=%h/daily-ink/deploy/run.sh
+TimeoutStartSec=45min

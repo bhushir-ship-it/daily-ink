@@ -1,0 +1,5 @@
+# Daily Ink with cron (if you don't use systemd). Add with `crontab -e`.
+# CRON_TZ works with cronie and recent Debian/Ubuntu cron; otherwise remove it
+# and give the time in the machine's local time zone.
+CRON_TZ=UTC
+30 6 * * * $HOME/daily-ink/deploy/run.sh
